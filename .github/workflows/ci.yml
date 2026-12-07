@@ -1,0 +1,80 @@
+name: Build, test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy on the configured self-hosted machine
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: chmod +x mvnw
+      - run: ./mvnw -B -ntp verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-tests
+          path: "**/target/surefire-reports/*"
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bank-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: bank-frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bank-frontend
+          path: bank-frontend/dist/
+
+  containers:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - run: docker compose --env-file .env.example config --quiet
+      - run: docker compose --env-file .env.example build
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    needs: [containers]
+    runs-on: [self-hosted, bank-exam]
+    environment: local-demo
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure local secrets
+        env:
+          ADMIN_PASSWORD: ${{ secrets.KEYCLOAK_ADMIN_PASSWORD }}
+          DEMO_PASSWORD: ${{ secrets.BANK_DEMO_PASSWORD }}
+        run: |
+          test -n "$ADMIN_PASSWORD"
+          test -n "$DEMO_PASSWORD"
+          umask 077
+          printf 'KEYCLOAK_ADMIN_PASSWORD=%s\nBANK_DEMO_PASSWORD=%s\nOLLAMA_MODEL=qwen2.5:1.5b\n' "$ADMIN_PASSWORD" "$DEMO_PASSWORD" > .env
+      - run: docker compose up -d --build
