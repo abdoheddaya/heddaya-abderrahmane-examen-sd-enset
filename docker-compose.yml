@@ -1,0 +1,196 @@
+name: bank-exam
+
+x-bank-environment: &bank-environment
+  CONFIG_SERVICE_URL: http://config-service:9999
+  EUREKA_URL: http://discovery-service:8761/eureka/
+  AXON_SERVERS: axonserver:8124
+  OIDC_ISSUER_URI: http://localhost:18080/realms/bank-exam
+  OIDC_JWK_URI: http://keycloak:8080/realms/bank-exam/protocol/openid-connect/certs
+
+x-bank-dependencies: &bank-dependencies
+  config-service:
+    condition: service_healthy
+  discovery-service:
+    condition: service_healthy
+  axonserver:
+    condition: service_started
+  keycloak:
+    condition: service_started
+
+services:
+  axonserver:
+    image: axoniq/axonserver:2024.1.0
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+      AXONIQ_AXONSERVER_NAME: bank-axon
+      AXONIQ_AXONSERVER_HOSTNAME: axonserver
+    ports:
+      - "127.0.0.1:18024:8024"
+      - "127.0.0.1:18124:8124"
+    volumes:
+      - axon-data:/data
+      - axon-events:/eventdata
+    mem_limit: 640m
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.2.5
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Copier .env.example vers .env}
+      BANK_DEMO_PASSWORD: ${BANK_DEMO_PASSWORD:?Définir BANK_DEMO_PASSWORD}
+      KC_HOSTNAME: http://localhost:18080
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
+      - keycloak-data:/opt/keycloak/data
+    mem_limit: 640m
+
+  ollama:
+    image: ollama/ollama:0.9.0
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: 2m
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    mem_limit: 2g
+
+  ollama-init:
+    image: ollama/ollama:0.9.0
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["ollama pull $$OLLAMA_MODEL"]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  discovery-service:
+    image: bank-exam/discovery-service:local
+    build:
+      context: .
+      args:
+        SERVICE: discovery-service
+    ports:
+      - "127.0.0.1:${DISCOVERY_PORT:-8761}:8761"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8761/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 30
+    mem_limit: 320m
+
+  config-service:
+    image: bank-exam/config-service:local
+    build:
+      context: .
+      args:
+        SERVICE: config-service
+    environment:
+      CONFIG_REPO: file:/config-repo
+    volumes:
+      - ./config-repo:/config-repo:ro
+    ports:
+      - "127.0.0.1:${CONFIG_PORT:-9999}:9999"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9999/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 30
+    mem_limit: 256m
+
+  beneficiary-service:
+    image: bank-exam/beneficiary-service:local
+    build:
+      context: .
+      args:
+        SERVICE: beneficiary-service
+    environment:
+      <<: *bank-environment
+      DB_URL: jdbc:h2:file:/data/beneficiaries;DB_CLOSE_ON_EXIT=FALSE
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - beneficiary-data:/data
+    depends_on: *bank-dependencies
+    mem_limit: 448m
+
+  transfer-service:
+    image: bank-exam/transfer-service:local
+    build:
+      context: .
+      args:
+        SERVICE: transfer-service
+    environment:
+      <<: *bank-environment
+      DB_URL: jdbc:h2:file:/data/transfers;DB_CLOSE_ON_EXIT=FALSE
+    ports:
+      - "127.0.0.1:8082:8082"
+    volumes:
+      - transfer-data:/data
+    depends_on: *bank-dependencies
+    mem_limit: 448m
+
+  chat-bot-service:
+    image: bank-exam/chat-bot-service:local
+    build:
+      context: .
+      args:
+        SERVICE: chat-bot-service
+    environment:
+      <<: *bank-environment
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
+      BENEFICIARY_MCP_URL: http://beneficiary-service:8081
+      TRANSFER_MCP_URL: http://transfer-service:8082
+    ports:
+      - "127.0.0.1:8083:8083"
+    depends_on:
+      <<: *bank-dependencies
+      ollama:
+        condition: service_healthy
+    mem_limit: 384m
+
+  gateway-service:
+    image: bank-exam/gateway-service:local
+    build:
+      context: .
+      args:
+        SERVICE: gateway-service
+    environment:
+      <<: *bank-environment
+    ports:
+      - "127.0.0.1:8888:8888"
+    depends_on:
+      config-service:
+        condition: service_healthy
+      discovery-service:
+        condition: service_healthy
+    mem_limit: 320m
+
+  bank-frontend:
+    image: bank-exam/bank-frontend:local
+    build: ./bank-frontend
+    ports:
+      - "127.0.0.1:4200:80"
+    depends_on:
+      - gateway-service
+
+volumes:
+  axon-data:
+  axon-events:
+  keycloak-data:
+  beneficiary-data:
+  transfer-data:
+  ollama-data:
