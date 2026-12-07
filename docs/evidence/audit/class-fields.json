@@ -1,0 +1,32 @@
+{
+  "BeneficiaryEntity": [
+    "id : String",
+    "ownerId : String",
+    "lastName : String",
+    "firstName : String",
+    "rib : String",
+    "type : PersonType",
+    "deleted : boolean"
+  ],
+  "TransferEntity": [
+    "id : String",
+    "ownerId : String",
+    "beneficiaryId : String",
+    "sourceRib : String",
+    "amount : BigDecimal",
+    "description : String",
+    "date : Instant",
+    "type : TransferType",
+    "status : TransferStatus"
+  ],
+  "BeneficiaryAggregate": [
+    "id : String",
+    "ownerId : String",
+    "deleted : boolean"
+  ],
+  "TransferAggregate": [
+    "id : String",
+    "ownerId : String",
+    "status : TransferStatus"
+  ]
+}

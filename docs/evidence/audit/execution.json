@@ -1,0 +1,1159 @@
+{
+  "startedAt": "2026-12-07T11:25:40.894645+00:00",
+  "sourceCommit": "2ca8265dc75ab24a09810b827033c7622c2431fb",
+  "cases": [
+    {
+      "id": "T01",
+      "label": "RIB valide (24 chiffres)",
+      "expected": "HTTP 201 ; bénéficiaire projeté",
+      "observed": "HTTP 201 ; GET 200, RIB conservé",
+      "record": "rib-valid",
+      "passed": true
+    },
+    {
+      "id": "T02",
+      "label": "RIB invalide (3 chiffres)",
+      "expected": "HTTP 400 ; création refusée",
+      "observed": "HTTP 400",
+      "record": "rib-invalid",
+      "passed": true
+    },
+    {
+      "id": "T03",
+      "label": "Montant égal à 100 DH",
+      "expected": "HTTP 400 ; montant non admis",
+      "observed": "HTTP 400",
+      "record": "amount-100",
+      "passed": true
+    },
+    {
+      "id": "T04",
+      "label": "Montant supérieur à 100 DH (100,01)",
+      "expected": "HTTP 201 ; état PENDING",
+      "observed": "HTTP 201 ; GET 200, PENDING",
+      "record": "amount-over-100",
+      "passed": true
+    },
+    {
+      "id": "T05",
+      "label": "Solde simulé insuffisant (10 000,01 DH)",
+      "expected": "HTTP 400 ; solde insuffisant",
+      "observed": "HTTP 400",
+      "record": "balance-insufficient",
+      "passed": true
+    },
+    {
+      "id": "T06",
+      "label": "Transition PENDING vers EXECUTED",
+      "expected": "HTTP 200 ; état EXECUTED",
+      "observed": "HTTP 200 ; GET 200, EXECUTED",
+      "record": "pending-executed",
+      "passed": true
+    },
+    {
+      "id": "T07",
+      "label": "Transition EXECUTED vers CANCELED",
+      "expected": "HTTP 409 ; état final inchangé",
+      "observed": "HTTP 409 ; GET 200, toujours EXECUTED",
+      "record": "executed-canceled",
+      "passed": true
+    },
+    {
+      "id": "S01",
+      "label": "Absence de jeton",
+      "expected": "HTTP 401",
+      "observed": "HTTP 401",
+      "record": "anonymous",
+      "passed": true
+    },
+    {
+      "id": "S02",
+      "label": "Lecture par un autre propriétaire",
+      "expected": "HTTP 404",
+      "observed": "HTTP 404",
+      "record": "foreign-owner",
+      "passed": true
+    },
+    {
+      "id": "S03",
+      "label": "Signature JWT altérée",
+      "expected": "HTTP 401",
+      "observed": "HTTP 401",
+      "record": "invalid-signature",
+      "passed": true
+    }
+  ],
+  "records": [
+    {
+      "id": "rib-valid",
+      "date": "2026-12-07T11:25:55.029920+00:00",
+      "method": "POST",
+      "url": "http://localhost:8888/api/commands/beneficiaries",
+      "request": {
+        "lastName": "Validation",
+        "firstName": "Rapport",
+        "rib": "123456789012345678901234",
+        "type": "PHYSIQUE"
+      },
+      "authenticated": true,
+      "status": 201,
+      "response": {
+        "id": "5830ef41-89a8-40eb-8214-95bcdff76a6a"
+      },
+      "elapsedMs": 6021
+    },
+    {
+      "id": "beneficiary-projection-0",
+      "date": "2026-12-07T11:25:57.529265+00:00",
+      "method": "GET",
+      "url": "http://localhost:8888/api/query/beneficiaries/5830ef41-89a8-40eb-8214-95bcdff76a6a",
+      "request": null,
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "id": "5830ef41-89a8-40eb-8214-95bcdff76a6a",
+        "lastName": "Validation",
+        "firstName": "Rapport",
+        "rib": "123456789012345678901234",
+        "type": "PHYSIQUE"
+      },
+      "elapsedMs": 2495
+    },
+    {
+      "id": "rib-invalid",
+      "date": "2026-12-07T11:26:00.059828+00:00",
+      "method": "POST",
+      "url": "http://localhost:8888/api/commands/beneficiaries",
+      "request": {
+        "lastName": "Validation",
+        "firstName": "Rapport",
+        "rib": "123",
+        "type": "PHYSIQUE"
+      },
+      "authenticated": true,
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "rib: must match \"[0-9]{24}\"",
+        "instance": "/commands/beneficiaries"
+      },
+      "elapsedMs": 2529
+    },
+    {
+      "id": "amount-100",
+      "date": "2026-12-07T11:26:03.464723+00:00",
+      "method": "POST",
+      "url": "http://localhost:8888/api/commands/transfers",
+      "request": {
+        "beneficiaryId": "5830ef41-89a8-40eb-8214-95bcdff76a6a",
+        "sourceRib": "123456789012345678901234",
+        "amount": 100,
+        "description": "Validation du rapport",
+        "date": "2026-12-07T11:26:00.063148+00:00",
+        "type": "NORMAL"
+      },
+      "authenticated": true,
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "amount: must be greater than 100",
+        "instance": "/commands/transfers"
+      },
+      "elapsedMs": 3401
+    },
+    {
+      "id": "amount-over-100",
+      "date": "2026-12-07T11:26:06.624603+00:00",
+      "method": "POST",
+      "url": "http://localhost:8888/api/commands/transfers",
+      "request": {
+        "beneficiaryId": "5830ef41-89a8-40eb-8214-95bcdff76a6a",
+        "sourceRib": "123456789012345678901234",
+        "amount": 100.01,
+        "description": "Validation du rapport",
+        "date": "2026-12-07T11:26:00.063148+00:00",
+        "type": "NORMAL"
+      },
+      "authenticated": true,
+      "status": 201,
+      "response": {
+        "id": "82941ca4-b433-44cb-8fb0-e477ce45e0c8"
+      },
+      "elapsedMs": 3156
+    },
+    {
+      "id": "transfer-pending-0",
+      "date": "2026-12-07T11:26:08.852506+00:00",
+      "method": "GET",
+      "url": "http://localhost:8888/api/query/transfers/82941ca4-b433-44cb-8fb0-e477ce45e0c8",
+      "request": null,
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "id": "82941ca4-b433-44cb-8fb0-e477ce45e0c8",
+        "beneficiaryId": "5830ef41-89a8-40eb-8214-95bcdff76a6a",
+        "sourceRib": "123456789012345678901234",
+        "amount": 100.01,
+        "description": "Validation du rapport",
+        "date": "2026-12-07T11:26:00.063148Z",
+        "type": "NORMAL",
+        "status": "PENDING"
+      },
+      "elapsedMs": 2224
+    },
+    {
+      "id": "balance-insufficient",
+      "date": "2026-12-07T11:26:11.196795+00:00",
+      "method": "POST",
+      "url": "http://localhost:8888/api/commands/transfers",
+      "request": {
+        "beneficiaryId": "5830ef41-89a8-40eb-8214-95bcdff76a6a",
+        "sourceRib": "123456789012345678901234",
+        "amount": 10000.01,
+        "description": "Validation du rapport",
+        "date": "2026-12-07T11:26:00.063148+00:00",
+        "type": "NORMAL"
+      },
+      "authenticated": true,
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Solde source insuffisant",
+        "instance": "/commands/transfers"
+      },
+      "elapsedMs": 2342
+    },
+    {
+      "id": "pending-executed",
+      "date": "2026-12-07T11:26:13.548599+00:00",
+      "method": "PUT",
+      "url": "http://localhost:8888/api/commands/transfers/82941ca4-b433-44cb-8fb0-e477ce45e0c8/status",
+      "request": {
+        "status": "EXECUTED"
+      },
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "id": "82941ca4-b433-44cb-8fb0-e477ce45e0c8"
+      },
+      "elapsedMs": 2350
+    },
+    {
+      "id": "transfer-executed-0",
+      "date": "2026-12-07T11:26:15.668326+00:00",
+      "method": "GET",
+      "url": "http://localhost:8888/api/query/transfers/82941ca4-b433-44cb-8fb0-e477ce45e0c8",
+      "request": null,
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "id": "82941ca4-b433-44cb-8fb0-e477ce45e0c8",
+        "beneficiaryId": "5830ef41-89a8-40eb-8214-95bcdff76a6a",
+        "sourceRib": "123456789012345678901234",
+        "amount": 100.01,
+        "description": "Validation du rapport",
+        "date": "2026-12-07T11:26:00.063148Z",
+        "type": "NORMAL",
+        "status": "EXECUTED"
+      },
+      "elapsedMs": 2117
+    },
+    {
+      "id": "executed-canceled",
+      "date": "2026-12-07T11:26:17.854996+00:00",
+      "method": "PUT",
+      "url": "http://localhost:8888/api/commands/transfers/82941ca4-b433-44cb-8fb0-e477ce45e0c8/status",
+      "request": {
+        "status": "CANCELED"
+      },
+      "authenticated": true,
+      "status": 409,
+      "response": {
+        "type": "about:blank",
+        "title": "Conflict",
+        "status": 409,
+        "detail": "Un état final ne peut plus être modifié",
+        "instance": "/commands/transfers/82941ca4-b433-44cb-8fb0-e477ce45e0c8/status"
+      },
+      "elapsedMs": 2185
+    },
+    {
+      "id": "transfer-unchanged-0",
+      "date": "2026-12-07T11:26:19.954613+00:00",
+      "method": "GET",
+      "url": "http://localhost:8888/api/query/transfers/82941ca4-b433-44cb-8fb0-e477ce45e0c8",
+      "request": null,
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "id": "82941ca4-b433-44cb-8fb0-e477ce45e0c8",
+        "beneficiaryId": "5830ef41-89a8-40eb-8214-95bcdff76a6a",
+        "sourceRib": "123456789012345678901234",
+        "amount": 100.01,
+        "description": "Validation du rapport",
+        "date": "2026-12-07T11:26:00.063148Z",
+        "type": "NORMAL",
+        "status": "EXECUTED"
+      },
+      "elapsedMs": 2097
+    },
+    {
+      "id": "axon-events",
+      "date": "2026-12-07T11:26:22.130877+00:00",
+      "method": "GET",
+      "url": "http://localhost:8888/api/query/transfers/82941ca4-b433-44cb-8fb0-e477ce45e0c8/events",
+      "request": null,
+      "authenticated": true,
+      "status": 200,
+      "response": [
+        {
+          "sequence": 0,
+          "type": "TransferCreatedEvent",
+          "date": "2026-12-07T11:26:06.444Z",
+          "payload": {
+            "id": "82941ca4-b433-44cb-8fb0-e477ce45e0c8",
+            "ownerId": "b2289cc1-4668-467e-b97f-c64e2f5ad5fd",
+            "beneficiaryId": "5830ef41-89a8-40eb-8214-95bcdff76a6a",
+            "sourceRib": "123456789012345678901234",
+            "amount": 100.01,
+            "description": "Validation du rapport",
+            "date": "2026-12-07T11:26:00.063148Z",
+            "type": "NORMAL"
+          }
+        },
+        {
+          "sequence": 1,
+          "type": "TransferStatusChangedEvent",
+          "date": "2026-12-07T11:26:13.506Z",
+          "payload": {
+            "id": "82941ca4-b433-44cb-8fb0-e477ce45e0c8",
+            "status": "EXECUTED"
+          }
+        }
+      ],
+      "elapsedMs": 2175
+    },
+    {
+      "id": "anonymous",
+      "date": "2026-12-07T11:26:24.214918+00:00",
+      "method": "GET",
+      "url": "http://localhost:8888/api/query/beneficiaries/5830ef41-89a8-40eb-8214-95bcdff76a6a",
+      "request": null,
+      "authenticated": false,
+      "status": 401,
+      "response": "",
+      "elapsedMs": 2083
+    },
+    {
+      "id": "foreign-owner",
+      "date": "2026-12-07T11:26:26.362509+00:00",
+      "method": "GET",
+      "url": "http://localhost:8888/api/query/beneficiaries/5830ef41-89a8-40eb-8214-95bcdff76a6a",
+      "request": null,
+      "authenticated": true,
+      "status": 404,
+      "response": {
+        "type": "about:blank",
+        "title": "Not Found",
+        "status": 404,
+        "detail": "Élément introuvable",
+        "instance": "/query/beneficiaries/5830ef41-89a8-40eb-8214-95bcdff76a6a"
+      },
+      "elapsedMs": 2145
+    },
+    {
+      "id": "invalid-signature",
+      "date": "2026-12-07T11:26:28.456563+00:00",
+      "method": "GET",
+      "url": "http://localhost:8888/api/query/beneficiaries/5830ef41-89a8-40eb-8214-95bcdff76a6a",
+      "request": null,
+      "authenticated": true,
+      "status": 401,
+      "response": "",
+      "elapsedMs": 2092
+    },
+    {
+      "id": "backend-direct",
+      "date": "2026-12-07T11:26:30.542652+00:00",
+      "method": "GET",
+      "url": "http://localhost:8081/query/beneficiaries/5830ef41-89a8-40eb-8214-95bcdff76a6a",
+      "request": null,
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "id": "5830ef41-89a8-40eb-8214-95bcdff76a6a",
+        "lastName": "Validation",
+        "firstName": "Rapport",
+        "rib": "123456789012345678901234",
+        "type": "PHYSIQUE"
+      },
+      "elapsedMs": 2084
+    },
+    {
+      "id": "config-server",
+      "date": "2026-12-07T11:26:33.130119+00:00",
+      "method": "GET",
+      "url": "http://localhost:19999/beneficiary-service/default",
+      "request": null,
+      "authenticated": false,
+      "status": 200,
+      "response": {
+        "name": "beneficiary-service",
+        "profiles": [
+          "default"
+        ],
+        "label": null,
+        "version": null,
+        "state": null,
+        "propertySources": [
+          {
+            "name": "file:/config-repo/beneficiary-service.properties",
+            "source": {
+              "spring.application.name": "beneficiary-service"
+            }
+          },
+          {
+            "name": "file:/config-repo/application.properties",
+            "source": {
+              "management.endpoints.web.exposure.include": "health,info",
+              "management.endpoint.health.probes.enabled": "true"
+            }
+          }
+        ]
+      },
+      "elapsedMs": 2585
+    },
+    {
+      "id": "eureka",
+      "date": "2026-12-07T11:26:35.219037+00:00",
+      "method": "GET",
+      "url": "http://localhost:18761/eureka/apps",
+      "request": null,
+      "authenticated": false,
+      "status": 200,
+      "response": {
+        "applications": {
+          "versions__delta": "1",
+          "apps__hashcode": "UP_4_",
+          "application": [
+            {
+              "name": "BENEFICIARY-SERVICE",
+              "instance": [
+                {
+                  "instanceId": "a4be9ac8720c:beneficiary-service:8081",
+                  "hostName": "172.27.0.11",
+                  "app": "BENEFICIARY-SERVICE",
+                  "ipAddr": "172.27.0.11",
+                  "status": "UP",
+                  "overriddenStatus": "UNKNOWN",
+                  "port": {
+                    "$": 8081,
+                    "@enabled": "true"
+                  },
+                  "securePort": {
+                    "$": 443,
+                    "@enabled": "false"
+                  },
+                  "countryId": 1,
+                  "dataCenterInfo": {
+                    "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                    "name": "MyOwn"
+                  },
+                  "leaseInfo": {
+                    "renewalIntervalInSecs": 30,
+                    "durationInSecs": 90,
+                    "registrationTimestamp": 1796637207319,
+                    "lastRenewalTimestamp": 1796642763142,
+                    "evictionTimestamp": 0,
+                    "serviceUpTimestamp": 1796637206800
+                  },
+                  "metadata": {
+                    "management.port": "8081"
+                  },
+                  "homePageUrl": "http://172.27.0.11:8081/",
+                  "statusPageUrl": "http://172.27.0.11:8081/actuator/info",
+                  "healthCheckUrl": "http://172.27.0.11:8081/actuator/health",
+                  "vipAddress": "beneficiary-service",
+                  "secureVipAddress": "beneficiary-service",
+                  "isCoordinatingDiscoveryServer": "false",
+                  "lastUpdatedTimestamp": "1796637207319",
+                  "lastDirtyTimestamp": "1796637206620",
+                  "actionType": "ADDED"
+                }
+              ]
+            },
+            {
+              "name": "CHAT-BOT-SERVICE",
+              "instance": [
+                {
+                  "instanceId": "7d63ee9e5423:chat-bot-service:8083",
+                  "hostName": "172.27.0.9",
+                  "app": "CHAT-BOT-SERVICE",
+                  "ipAddr": "172.27.0.9",
+                  "status": "UP",
+                  "overriddenStatus": "UNKNOWN",
+                  "port": {
+                    "$": 8083,
+                    "@enabled": "true"
+                  },
+                  "securePort": {
+                    "$": 443,
+                    "@enabled": "false"
+                  },
+                  "countryId": 1,
+                  "dataCenterInfo": {
+                    "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                    "name": "MyOwn"
+                  },
+                  "leaseInfo": {
+                    "renewalIntervalInSecs": 30,
+                    "durationInSecs": 90,
+                    "registrationTimestamp": 1796637377171,
+                    "lastRenewalTimestamp": 1796642757442,
+                    "evictionTimestamp": 0,
+                    "serviceUpTimestamp": 1796637376488
+                  },
+                  "metadata": {
+                    "management.port": "8083"
+                  },
+                  "homePageUrl": "http://172.27.0.9:8083/",
+                  "statusPageUrl": "http://172.27.0.9:8083/actuator/info",
+                  "healthCheckUrl": "http://172.27.0.9:8083/actuator/health",
+                  "vipAddress": "chat-bot-service",
+                  "secureVipAddress": "chat-bot-service",
+                  "isCoordinatingDiscoveryServer": "false",
+                  "lastUpdatedTimestamp": "1796637377171",
+                  "lastDirtyTimestamp": "1796637376173",
+                  "actionType": "ADDED"
+                }
+              ]
+            },
+            {
+              "name": "GATEWAY-SERVICE",
+              "instance": [
+                {
+                  "instanceId": "5e9356e10cff:gateway-service:8888",
+                  "hostName": "172.27.0.6",
+                  "app": "GATEWAY-SERVICE",
+                  "ipAddr": "172.27.0.6",
+                  "status": "UP",
+                  "overriddenStatus": "UNKNOWN",
+                  "port": {
+                    "$": 8888,
+                    "@enabled": "true"
+                  },
+                  "securePort": {
+                    "$": 443,
+                    "@enabled": "false"
+                  },
+                  "countryId": 1,
+                  "dataCenterInfo": {
+                    "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                    "name": "MyOwn"
+                  },
+                  "leaseInfo": {
+                    "renewalIntervalInSecs": 30,
+                    "durationInSecs": 90,
+                    "registrationTimestamp": 1796636785582,
+                    "lastRenewalTimestamp": 1796642744008,
+                    "evictionTimestamp": 0,
+                    "serviceUpTimestamp": 1796636783815
+                  },
+                  "metadata": {
+                    "management.port": "8888"
+                  },
+                  "homePageUrl": "http://172.27.0.6:8888/",
+                  "statusPageUrl": "http://172.27.0.6:8888/actuator/info",
+                  "healthCheckUrl": "http://172.27.0.6:8888/actuator/health",
+                  "vipAddress": "gateway-service",
+                  "secureVipAddress": "gateway-service",
+                  "isCoordinatingDiscoveryServer": "false",
+                  "lastUpdatedTimestamp": "1796636785582",
+                  "lastDirtyTimestamp": "1796636783249",
+                  "actionType": "ADDED"
+                }
+              ]
+            },
+            {
+              "name": "TRANSFER-SERVICE",
+              "instance": [
+                {
+                  "instanceId": "daedd286ac8f:transfer-service:8082",
+                  "hostName": "172.27.0.10",
+                  "app": "TRANSFER-SERVICE",
+                  "ipAddr": "172.27.0.10",
+                  "status": "UP",
+                  "overriddenStatus": "UNKNOWN",
+                  "port": {
+                    "$": 8082,
+                    "@enabled": "true"
+                  },
+                  "securePort": {
+                    "$": 443,
+                    "@enabled": "false"
+                  },
+                  "countryId": 1,
+                  "dataCenterInfo": {
+                    "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                    "name": "MyOwn"
+                  },
+                  "leaseInfo": {
+                    "renewalIntervalInSecs": 30,
+                    "durationInSecs": 90,
+                    "registrationTimestamp": 1796637207318,
+                    "lastRenewalTimestamp": 1796642745060,
+                    "evictionTimestamp": 0,
+                    "serviceUpTimestamp": 1796637206782
+                  },
+                  "metadata": {
+                    "management.port": "8082"
+                  },
+                  "homePageUrl": "http://172.27.0.10:8082/",
+                  "statusPageUrl": "http://172.27.0.10:8082/actuator/info",
+                  "healthCheckUrl": "http://172.27.0.10:8082/actuator/health",
+                  "vipAddress": "transfer-service",
+                  "secureVipAddress": "transfer-service",
+                  "isCoordinatingDiscoveryServer": "false",
+                  "lastUpdatedTimestamp": "1796637207318",
+                  "lastDirtyTimestamp": "1796637206567",
+                  "actionType": "ADDED"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "elapsedMs": 2086
+    },
+    {
+      "id": "mcp-init-8081",
+      "date": "2026-12-07T11:26:37.317235+00:00",
+      "method": "POST",
+      "url": "http://localhost:8081/mcp",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-03-26",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "report-audit",
+            "version": "1.0"
+          }
+        }
+      },
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "id": 1,
+        "result": {
+          "serverInfo": {
+            "version": "1.0.0",
+            "name": "beneficiary-query-mcp"
+          },
+          "protocolVersion": "2025-03-26",
+          "capabilities": {
+            "tools": {
+              "listChanged": false
+            }
+          }
+        },
+        "jsonrpc": "2.0"
+      },
+      "elapsedMs": 2097
+    },
+    {
+      "id": "mcp-notification-8081",
+      "date": "2026-12-07T11:26:39.419462+00:00",
+      "method": "POST",
+      "url": "http://localhost:8081/mcp",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      },
+      "authenticated": true,
+      "status": 202,
+      "response": "",
+      "elapsedMs": 2100
+    },
+    {
+      "id": "mcp-tools-8081",
+      "date": "2026-12-07T11:26:41.510276+00:00",
+      "method": "POST",
+      "url": "http://localhost:8081/mcp",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list"
+      },
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "list_beneficiaries",
+              "description": "Lister les beneficiaries de l'utilisateur connecté",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false,
+                "required": []
+              },
+              "annotations": {
+                "idempotentHint": true,
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": false
+              }
+            },
+            {
+              "name": "get_beneficiary",
+              "description": "Lire un beneficiary de l'utilisateur connecté par identifiant",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "description": "Identifiant de l'élément",
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "id"
+                ]
+              },
+              "annotations": {
+                "idempotentHint": true,
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": false
+              }
+            }
+          ]
+        },
+        "jsonrpc": "2.0"
+      },
+      "elapsedMs": 2089
+    },
+    {
+      "id": "mcp-write-8081",
+      "date": "2026-12-07T11:26:43.603444+00:00",
+      "method": "POST",
+      "url": "http://localhost:8081/mcp",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "execute_transfer",
+          "arguments": {}
+        }
+      },
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "error": {
+          "code": -32602,
+          "message": "Invalid params"
+        }
+      },
+      "elapsedMs": 2091
+    },
+    {
+      "id": "mcp-init-8082",
+      "date": "2026-12-07T11:26:45.678905+00:00",
+      "method": "POST",
+      "url": "http://localhost:8082/mcp",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-03-26",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "report-audit",
+            "version": "1.0"
+          }
+        }
+      },
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "result": {
+          "capabilities": {
+            "tools": {
+              "listChanged": false
+            }
+          },
+          "protocolVersion": "2025-03-26",
+          "serverInfo": {
+            "version": "1.0.0",
+            "name": "transfer-query-mcp"
+          }
+        },
+        "id": 1
+      },
+      "elapsedMs": 2074
+    },
+    {
+      "id": "mcp-notification-8082",
+      "date": "2026-12-07T11:26:47.754030+00:00",
+      "method": "POST",
+      "url": "http://localhost:8082/mcp",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      },
+      "authenticated": true,
+      "status": 202,
+      "response": "",
+      "elapsedMs": 2073
+    },
+    {
+      "id": "mcp-tools-8082",
+      "date": "2026-12-07T11:26:49.835132+00:00",
+      "method": "POST",
+      "url": "http://localhost:8082/mcp",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list"
+      },
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "result": {
+          "tools": [
+            {
+              "annotations": {
+                "readOnlyHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "destructiveHint": false
+              },
+              "inputSchema": {
+                "required": [],
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+              },
+              "description": "Lister les transfers de l'utilisateur connecté",
+              "name": "list_transfers"
+            },
+            {
+              "annotations": {
+                "readOnlyHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "destructiveHint": false
+              },
+              "inputSchema": {
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "Identifiant de l'élément",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "description": "Lire un transfer de l'utilisateur connecté par identifiant",
+              "name": "get_transfer"
+            }
+          ]
+        },
+        "id": 2
+      },
+      "elapsedMs": 2080
+    },
+    {
+      "id": "mcp-write-8082",
+      "date": "2026-12-07T11:26:51.902013+00:00",
+      "method": "POST",
+      "url": "http://localhost:8082/mcp",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "execute_transfer",
+          "arguments": {}
+        }
+      },
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "error": {
+          "message": "Invalid params",
+          "code": -32602
+        }
+      },
+      "elapsedMs": 2064
+    },
+    {
+      "id": "assistant-mcp",
+      "date": "2026-12-07T11:28:28.571507+00:00",
+      "method": "POST",
+      "url": "http://localhost:8888/api/chat",
+      "request": {
+        "message": "Utilise obligatoirement list_transfers pour lire mes virements, puis donne les montants et les états. Réponds en français et brièvement."
+      },
+      "authenticated": true,
+      "status": 200,
+      "response": {
+        "tools": "list_transfers",
+        "answer": "Voici les virements de votre compte :\n\n1. Virement à l'identifiant 2b13d855-3c31-4122-bb15-099a5d93e260 :\n   - Montant : 1500 DH\n   - Description : Démonstration Angular 1796638127005\n   - Date : 2026-12-07T10:08:00Z\n   - Type : NORMAL\n   - État : EXECUTED\n\n2. Virement à l'identifiant 52c67644-8d3b-4720-9ddd-91ddf23008f3 :\n   - Montant : 1500 DH\n   - Description : Démonstration Angular 1796639252780\n   - Date : 2026-12-07T10:27:00Z\n   - Type : NORMAL\n   - État : EXECUTED\n\n3. Virement à l'identifiant 82941ca4-b433-44cb-8fb0-e477ce45e0c8 :\n   - Montant : 100.01 DH\n   - Description : Validation du rapport\n   - Date : 2026-12-07T11:26:00.063148Z\n   - Type : NORMAL\n   - État : EXECUTED\n\n4. Virement à l'identifiant dfc4be2c-c8a2-47bb-969c-1a7fd22b40c6 :\n   - Montant : 250 DH\n   - Description : Test intégration\n   - Date : 2026-12-07T09:56:09.304674Z\n   - Type : NORMAL\n   - État : EXECUTED"
+      },
+      "elapsedMs": 90338
+    }
+  ],
+  "jwt": {
+    "issuer": "http://localhost:18080/realms/bank-exam",
+    "audience": "bank-api",
+    "roles": [
+      "USER"
+    ]
+  },
+  "gatewayVerified": true,
+  "registeredApplications": [
+    {
+      "name": "BENEFICIARY-SERVICE",
+      "instances": [
+        {
+          "status": "UP",
+          "port": 8081
+        }
+      ]
+    },
+    {
+      "name": "CHAT-BOT-SERVICE",
+      "instances": [
+        {
+          "status": "UP",
+          "port": 8083
+        }
+      ]
+    },
+    {
+      "name": "GATEWAY-SERVICE",
+      "instances": [
+        {
+          "status": "UP",
+          "port": 8888
+        }
+      ]
+    },
+    {
+      "name": "TRANSFER-SERVICE",
+      "instances": [
+        {
+          "status": "UP",
+          "port": 8082
+        }
+      ]
+    }
+  ],
+  "mcpReadOnlyVerified": true,
+  "dockerCommand": "docker compose ps -a",
+  "dockerOutput": "NAME                              IMAGE                                 COMMAND                  SERVICE               CREATED          STATUS                         PORTS\nbank-exam-axonserver-1            axoniq/axonserver:2024.1.0            \"java -jar ./axonserâ€¦\"   axonserver            2 hours ago      Up 2 hours                     127.0.0.1:18024->8024/tcp, 127.0.0.1:18124->8124/tcp\nbank-exam-bank-frontend-1         bank-exam/bank-frontend:local         \"/docker-entrypoint.â€¦\"   bank-frontend         59 minutes ago   Up 59 minutes                  127.0.0.1:4200->80/tcp\nbank-exam-beneficiary-service-1   bank-exam/beneficiary-service:local   \"java -jar app.jar\"      beneficiary-service   2 hours ago      Up 2 hours                     127.0.0.1:8081->8081/tcp\nbank-exam-chat-bot-service-1      bank-exam/chat-bot-service:local      \"java -jar app.jar\"      chat-bot-service      2 hours ago      Up 2 hours                     127.0.0.1:8083->8083/tcp\nbank-exam-config-service-1        bank-exam/config-service:local        \"java -jar app.jar\"      config-service        2 hours ago      Up 2 hours (healthy)           127.0.0.1:19999->9999/tcp\nbank-exam-discovery-service-1     bank-exam/discovery-service:local     \"java -jar app.jar\"      discovery-service     2 hours ago      Up 2 hours (healthy)           127.0.0.1:18761->8761/tcp\nbank-exam-gateway-service-1       bank-exam/gateway-service:local       \"java -jar app.jar\"      gateway-service       2 hours ago      Up 2 hours                     127.0.0.1:8888->8888/tcp\nbank-exam-keycloak-1              quay.io/keycloak/keycloak:26.2.5      \"/opt/keycloak/bin/kâ€¦\"   keycloak              2 hours ago      Up 2 hours                     127.0.0.1:18080->8080/tcp\nbank-exam-ollama-1                ollama/ollama:0.9.0                   \"/bin/ollama serve\"      ollama                2 hours ago      Up 2 hours (healthy)           127.0.0.1:11434->11434/tcp\nbank-exam-ollama-init-1           ollama/ollama:0.9.0                   \"/bin/sh -c 'ollama â€¦\"   ollama-init           2 hours ago      Exited (0) About an hour ago   \nbank-exam-transfer-service-1      bank-exam/transfer-service:local      \"java -jar app.jar\"      transfer-service      2 hours ago      Up 2 hours                     127.0.0.1:8082->8082/tcp\n",
+  "githubActions": {
+    "collectedAt": "2026-12-07T11:26:55.732291+00:00",
+    "visibility": "private",
+    "id": 47808121807,
+    "headSha": "2ca8265dc75ab24a09810b827033c7622c2431fb",
+    "event": "push",
+    "url": "https://github.com/abdoheddaya/heddaya-abderrahmane-examen-sd-enset/actions/runs/47808121807",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-12-07T11:14:41Z",
+    "jobs": [
+      {
+        "name": "frontend",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/abdoheddaya/heddaya-abderrahmane-examen-sd-enset/actions/runs/47808121807/job/146591243536",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run npm ci",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run npm run build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run npm audit --omit=dev --audit-level=high",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "backend",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/abdoheddaya/heddaya-abderrahmane-examen-sd-enset/actions/runs/47808121807/job/146591243830",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-java@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run chmod +x mvnw",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run ./mvnw -B -ntp verify",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-java@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "containers",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/abdoheddaya/heddaya-abderrahmane-examen-sd-enset/actions/runs/47808121807/job/146591814245",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run docker/setup-buildx-action@v3",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run docker compose --env-file .env.example config --quiet",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run docker compose --env-file .env.example build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run docker/setup-buildx-action@v3",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/abdoheddaya/heddaya-abderrahmane-examen-sd-enset/actions/runs/47808121807/job/146592967406",
+        "steps": []
+      }
+    ]
+  },
+  "assistantToolVerified": true,
+  "completedAt": "2026-12-07T11:28:28.574634+00:00"
+}

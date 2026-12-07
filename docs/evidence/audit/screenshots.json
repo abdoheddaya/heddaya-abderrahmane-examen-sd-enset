@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-07T11:31:46.744Z",
+  "screenshots": [
+    {
+      "file": "api-rib.png",
+      "type": "rendered-evidence",
+      "title": "Tests métier — validation du RIB",
+      "source": "Requêtes HTTP réellement exécutées. Détail intégral : docs/evidence/audit/execution.json. Aucun jeton n’est enregistré.",
+      "note": "Capture d’une page de preuve générée à partir des résultats réellement collectés, pas du terminal ni de GitHub Web."
+    },
+    {
+      "file": "api-amount.png",
+      "type": "rendered-evidence",
+      "title": "Tests métier — seuil du montant",
+      "source": "Requêtes HTTP réellement exécutées. Détail intégral : docs/evidence/audit/execution.json. Aucun jeton n’est enregistré.",
+      "note": "Capture d’une page de preuve générée à partir des résultats réellement collectés, pas du terminal ni de GitHub Web."
+    },
+    {
+      "file": "api-balance-execution.png",
+      "type": "rendered-evidence",
+      "title": "Tests métier — solde et exécution",
+      "source": "Requêtes HTTP réellement exécutées. Détail intégral : docs/evidence/audit/execution.json. Aucun jeton n’est enregistré.",
+      "note": "Capture d’une page de preuve générée à partir des résultats réellement collectés, pas du terminal ni de GitHub Web."
+    },
+    {
+      "file": "api-final-state.png",
+      "type": "rendered-evidence",
+      "title": "Test métier — état final immuable",
+      "source": "Requêtes HTTP réellement exécutées. Détail intégral : docs/evidence/audit/execution.json. Aucun jeton n’est enregistré.",
+      "note": "Capture d’une page de preuve générée à partir des résultats réellement collectés, pas du terminal ni de GitHub Web."
+    },
+    {
+      "file": "gateway.png",
+      "type": "rendered-evidence",
+      "title": "Vérification du routage par la Gateway",
+      "source": "Requêtes HTTP réellement exécutées. Détail intégral : docs/evidence/audit/execution.json. Aucun jeton n’est enregistré.",
+      "note": "Capture d’une page de preuve générée à partir des résultats réellement collectés, pas du terminal ni de GitHub Web."
+    },
+    {
+      "file": "security.png",
+      "type": "rendered-evidence",
+      "title": "Contrôles de sécurité réellement exécutés",
+      "source": "Requêtes HTTP réellement exécutées. Détail intégral : docs/evidence/audit/execution.json. Aucun jeton n’est enregistré.",
+      "note": "Capture d’une page de preuve générée à partir des résultats réellement collectés, pas du terminal ni de GitHub Web."
+    },
+    {
+      "file": "config-server.png",
+      "type": "rendered-evidence",
+      "title": "Configuration retournée par Config Server",
+      "source": "Tableau construit à partir des propertySources de la réponse réelle. JSON intégral joint dans execution.json.",
+      "note": "Capture d’une page de preuve générée à partir des résultats réellement collectés, pas du terminal ni de GitHub Web."
+    },
+    {
+      "file": "docker.png",
+      "type": "rendered-evidence",
+      "title": "Services Docker — état réellement observé",
+      "source": "Source : commande docker compose ps -a --format json. Tableau de restitution ; ce n’est pas une capture d’un terminal.",
+      "note": "Capture d’une page de preuve générée à partir des résultats réellement collectés, pas du terminal ni de GitHub Web."
+    },
+    {
+      "file": "github-actions.png",
+      "type": "rendered-evidence",
+      "title": "GitHub Actions — résultat du pipeline",
+      "source": "Restitution de l’API GitHub Actions authentifiée, collectée le 2026-12-07T11:26:55.732291+00:00. Ce n’est pas une capture de l’interface Web GitHub.",
+      "note": "Capture d’une page de preuve générée à partir des résultats réellement collectés, pas du terminal ni de GitHub Web."
+    },
+    {
+      "file": "assistant-mcp.png",
+      "type": "rendered-evidence",
+      "title": "Assistant Ollama — outil MCP effectivement utilisé",
+      "source": "Réponse réelle du service chat-bot-service via la Gateway. Le champ tools est alimenté après les appels MCP exécutés par le backend.",
+      "note": "Capture d’une page de preuve générée à partir des résultats réellement collectés, pas du terminal ni de GitHub Web."
+    },
+    {
+      "file": "eureka.png",
+      "type": "native-web-page",
+      "title": "Instances enregistrées dans Eureka",
+      "source": "http://localhost:18761"
+    }
+  ]
+}

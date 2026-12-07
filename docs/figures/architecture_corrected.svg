@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="740" height="500" preserveAspectRatio="xMinYMin meet" viewBox="0 0 740 500" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="740" height="500"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-500)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="10" y="445" width="210" height="45" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="90.8495" y="473" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,946) scale(1,-1)">Keycloak</text>
+			<text x="54.135" y="456" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,912) scale(1,-1)">OIDC / PKCE ; hôte :18080</text>
+			<rect x="260" y="445" width="220" height="45" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="321.71" y="473" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,946) scale(1,-1)">Angular 21 / Nginx</text>
+			<text x="318.025" y="456" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,912) scale(1,-1)">Navigateur ; hôte :4200</text>
+			<polyline points="260 467, 220 467" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="220 467, 226 464, 226 470" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polygon points="260 467, 254 470, 254 464" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<rect x="260" y="360" width="220" height="50" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="311.9145" y="393" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,786) scale(1,-1)">gateway-service :8888</text>
+			<text x="301.08500000000004" y="376" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,752) scale(1,-1)">Spring Cloud Gateway réactive</text>
+			<polyline points="370 445, 370 410" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="370 410, 373 416, 367 416" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<text x="385" y="427" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,854) scale(1,-1)">HTTP /api + JWT</text>
+			<rect x="10" y="360" width="210" height="50" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="52.937999999999995" y="393" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,786) scale(1,-1)">discovery-service :8761</text>
+			<text x="56.91" y="376" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,752) scale(1,-1)">Eureka ; hôte local :18761</text>
+			<rect x="520" y="360" width="210" height="50" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="572.1175" y="393" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,786) scale(1,-1)">config-service :9999</text>
+			<text x="558.57" y="376" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,752) scale(1,-1)">Dépôt natif ; hôte local :19999</text>
+			<polyline points="220 385, 260 385" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="260 385, 254 388, 254 382" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polygon points="220 385, 226 382, 226 388" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polyline points="520 385, 480 385" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="480 385, 486 382, 486 388" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<text x="47.7255" y="423" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,846) scale(1,-1)">Découverte et enregistrement HTTP</text>
+			<text x="558.976" y="423" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,846) scale(1,-1)">Configuration HTTP des 4 clients</text>
+			<rect x="10" y="125" width="220" height="180" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,95%,95%); fill-rule: evenodd;"/>
+			<text x="54.5775" y="287" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,574) scale(1,-1)">beneficiary-service :8081</text>
+			<rect x="20" y="250" width="200" height="28" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="53.07599999999999" y="261" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,522) scale(1,-1)">Command : agrégat Axon</text>
+			<rect x="20" y="205" width="200" height="28" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="50.62299999999999" y="216" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,432) scale(1,-1)">Query : JPA, REST et MCP</text>
+			<rect x="20" y="145" width="200" height="40" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="94.9365" y="168" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,336) scale(1,-1)">H2 fichier</text>
+			<text x="71.3505" y="151" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,302) scale(1,-1)">Projection + jetons Axon</text>
+			<polyline points="120 205, 120 185" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="120 185, 123 191, 117 191" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polygon points="120 205, 117 199, 123 199" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<rect x="260" y="125" width="220" height="180" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,95%,95%); fill-rule: evenodd;"/>
+			<text x="313.14099999999996" y="287" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,574) scale(1,-1)">transfer-service :8082</text>
+			<rect x="270" y="250" width="200" height="28" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="303.076" y="261" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,522) scale(1,-1)">Command : agrégat Axon</text>
+			<rect x="270" y="205" width="200" height="28" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="300.623" y="216" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,432) scale(1,-1)">Query : JPA, REST et MCP</text>
+			<rect x="270" y="145" width="200" height="40" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="344.9365" y="168" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,336) scale(1,-1)">H2 fichier</text>
+			<text x="321.3505" y="151" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,302) scale(1,-1)">Projection + jetons Axon</text>
+			<polyline points="370 205, 370 185" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="370 185, 373 191, 367 191" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polygon points="370 205, 367 199, 373 199" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<rect x="520" y="175" width="210" height="130" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="566.9254999999999" y="288" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,576) scale(1,-1)">chat-bot-service :8083</text>
+			<text x="576.925" y="271" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,542) scale(1,-1)">Spring AI / ChatClient</text>
+			<text x="546.105" y="257" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,514) scale(1,-1)">McpReadClient (HTTP JSON-RPC)</text>
+			<text x="574.98" y="243" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,486) scale(1,-1)">Jeton utilisateur relayé</text>
+			<text x="558.305" y="229" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,458) scale(1,-1)">Aucun accès aux commandes</text>
+			<polyline points="370 360, 370 335, 120 335, 120 305" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="120 305, 123 311, 117 311" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polyline points="370 335, 370 305" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="370 305, 373 311, 367 311" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polyline points="370 335, 625 335, 625 305" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="625 305, 628 311, 622 311" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<text x="403.25" y="347" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,694) scale(1,-1)">HTTP / JWT</text>
+			<polyline points="520 219, 470 219" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="470 219, 476 216, 476 222" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polyline points="520 235, 505 235, 505 320, 245 320, 245 219, 220 219" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="220 219, 226 216, 226 222" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<text x="359.73699999999997" y="309" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,618) scale(1,-1)">MCP HTTP : lecture seule</text>
+			<rect x="260" y="20" width="220" height="65" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="301.844" y="68" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,136) scale(1,-1)">Axon Server :8124 (gRPC)</text>
+			<text x="302.195" y="51" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,102) scale(1,-1)">Command / Query / Event Bus</text>
+			<text x="294.96" y="37" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,74) scale(1,-1)">Event Store persistant ; UI :18024</text>
+			<polyline points="120 125, 120 95, 355 95, 355 85" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="355 85, 358 91, 352 91" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polygon points="120 125, 117 119, 123 119" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polyline points="375 125, 375 85" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="375 85, 378 91, 372 91" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polygon points="375 125, 372 119, 378 119" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<text x="165" y="107" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,214) scale(1,-1)">gRPC : commandes, requêtes, événements</text>
+			<rect x="520" y="20" width="210" height="65" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="588.007" y="68" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,136) scale(1,-1)">Ollama :11434</text>
+			<text x="577.195" y="51" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,102) scale(1,-1)">Modèle qwen2.5:1.5b</text>
+			<text x="572.195" y="37" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,74) scale(1,-1)">Aucun accès aux bases</text>
+			<polyline points="625 175, 625 85" style="stroke: rgb(12%,12%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="625 85, 628 91, 622 91" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<polygon points="625 175, 622 169, 628 169" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,12%,12%); fill-rule: evenodd;"/>
+			<text x="639" y="126" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,252) scale(1,-1)">HTTP</text>
+			<text x="197.4385" y="3" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,12%,12%); stroke:none;" transform="translate(0,6) scale(1,-1)">Démonstration : HTTP local. HTTPS et mTLS : mesures proposées pour la production.</text>
+		</g>
+	</g>
+</svg>

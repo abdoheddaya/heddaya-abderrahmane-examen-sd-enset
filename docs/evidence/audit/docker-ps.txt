@@ -1,0 +1,12 @@
+NAME                              IMAGE                                 COMMAND                  SERVICE               CREATED          STATUS                         PORTS
+bank-exam-axonserver-1            axoniq/axonserver:2024.1.0            "java -jar ./axonserâ€¦"   axonserver            2 hours ago      Up 2 hours                     127.0.0.1:18024->8024/tcp, 127.0.0.1:18124->8124/tcp
+bank-exam-bank-frontend-1         bank-exam/bank-frontend:local         "/docker-entrypoint.â€¦"   bank-frontend         59 minutes ago   Up 59 minutes                  127.0.0.1:4200->80/tcp
+bank-exam-beneficiary-service-1   bank-exam/beneficiary-service:local   "java -jar app.jar"      beneficiary-service   2 hours ago      Up 2 hours                     127.0.0.1:8081->8081/tcp
+bank-exam-chat-bot-service-1      bank-exam/chat-bot-service:local      "java -jar app.jar"      chat-bot-service      2 hours ago      Up 2 hours                     127.0.0.1:8083->8083/tcp
+bank-exam-config-service-1        bank-exam/config-service:local        "java -jar app.jar"      config-service        2 hours ago      Up 2 hours (healthy)           127.0.0.1:19999->9999/tcp
+bank-exam-discovery-service-1     bank-exam/discovery-service:local     "java -jar app.jar"      discovery-service     2 hours ago      Up 2 hours (healthy)           127.0.0.1:18761->8761/tcp
+bank-exam-gateway-service-1       bank-exam/gateway-service:local       "java -jar app.jar"      gateway-service       2 hours ago      Up 2 hours                     127.0.0.1:8888->8888/tcp
+bank-exam-keycloak-1              quay.io/keycloak/keycloak:26.2.5      "/opt/keycloak/bin/kâ€¦"   keycloak              2 hours ago      Up 2 hours                     127.0.0.1:18080->8080/tcp
+bank-exam-ollama-1                ollama/ollama:0.9.0                   "/bin/ollama serve"      ollama                2 hours ago      Up 2 hours (healthy)           127.0.0.1:11434->11434/tcp
+bank-exam-ollama-init-1           ollama/ollama:0.9.0                   "/bin/sh -c 'ollama â€¦"   ollama-init           2 hours ago      Exited (0) About an hour ago   
+bank-exam-transfer-service-1      bank-exam/transfer-service:local      "java -jar app.jar"      transfer-service      2 hours ago      Up 2 hours                     127.0.0.1:8082->8082/tcp

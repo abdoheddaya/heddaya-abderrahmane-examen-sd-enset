@@ -1,0 +1,179 @@
+{
+  "collectedAt": "2026-12-07T11:26:55.732291+00:00",
+  "visibility": "private",
+  "id": 47808121807,
+  "headSha": "2ca8265dc75ab24a09810b827033c7622c2431fb",
+  "event": "push",
+  "url": "https://github.com/abdoheddaya/heddaya-abderrahmane-examen-sd-enset/actions/runs/47808121807",
+  "status": "completed",
+  "conclusion": "success",
+  "createdAt": "2026-12-07T11:14:41Z",
+  "jobs": [
+    {
+      "name": "frontend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abdoheddaya/heddaya-abderrahmane-examen-sd-enset/actions/runs/47808121807/job/146591243536",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --omit=dev --audit-level=high",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abdoheddaya/heddaya-abderrahmane-examen-sd-enset/actions/runs/47808121807/job/146591243830",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run chmod +x mvnw",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./mvnw -B -ntp verify",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "containers",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/abdoheddaya/heddaya-abderrahmane-examen-sd-enset/actions/runs/47808121807/job/146591814245",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker/setup-buildx-action@v3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker compose --env-file .env.example config --quiet",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker compose --env-file .env.example build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run docker/setup-buildx-action@v3",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/abdoheddaya/heddaya-abderrahmane-examen-sd-enset/actions/runs/47808121807/job/146592967406",
+      "steps": []
+    }
+  ]
+}
