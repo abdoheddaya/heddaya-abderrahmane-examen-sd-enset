@@ -1,0 +1,28 @@
+flowchart TD
+    Browser[Angular / Nginx :4200] -->|OIDC + PKCE| Keycloak[Keycloak :18080]
+    Browser -->|JWT /api| Gateway[Spring Cloud Gateway :8888]
+    Gateway --> Beneficiary[beneficiary-service :8081]
+    Gateway --> Transfer[transfer-service :8082]
+    Gateway --> Chat[chat-bot-service :8083]
+    Beneficiary --> BC[Command / BeneficiaryAggregate]
+    Beneficiary --> BQ[Query / BeneficiaryProjection]
+    Transfer --> TC[Command / TransferAggregate]
+    Transfer --> TQ[Query / TransferProjection]
+    BC -->|commandes / événements| Axon[Axon Server / Event Store]
+    TC -->|commandes / événements| Axon
+    Axon -->|asynchrone| BQ
+    Axon -->|asynchrone| TQ
+    BQ --> BH2[(H2 bénéficiaires)]
+    TQ --> TH2[(H2 virements)]
+    TC -->|QueryGateway / lecture bénéficiaire| Axon
+    Chat -->|MCP JSON-RPC / JWT utilisateur| BQ
+    Chat -->|MCP JSON-RPC / JWT utilisateur| TQ
+    Chat --> Ollama[Ollama / qwen2.5:1.5b]
+    Gateway -. découverte .-> Eureka[Eureka :8761]
+    Beneficiary -. enregistrement .-> Eureka
+    Transfer -. enregistrement .-> Eureka
+    Chat -. enregistrement .-> Eureka
+    Config[Config Server :9999] -. configuration .-> Gateway
+    Config -. configuration .-> Beneficiary
+    Config -. configuration .-> Transfer
+    Config -. configuration .-> Chat

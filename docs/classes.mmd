@@ -1,0 +1,59 @@
+classDiagram
+    class Client {
+        String subject
+        String role
+    }
+    class BeneficiaryView {
+        String id
+        String lastName
+        String firstName
+        String rib
+        PersonType type
+    }
+    class TransferView {
+        String id
+        String beneficiaryId
+        String sourceRib
+        BigDecimal amount
+        String description
+        Instant date
+        TransferType type
+        TransferStatus status
+    }
+    class BeneficiaryAggregate {
+        String id
+        String ownerId
+        boolean deleted
+        validRib(rib) boolean
+    }
+    class TransferAggregate {
+        String id
+        String ownerId
+        TransferStatus status
+        sufficientBalance(rib, amount) boolean
+    }
+    class PersonType {
+        <<enumeration>>
+        PHYSIQUE
+        MORALE
+    }
+    class TransferType {
+        <<enumeration>>
+        NORMAL
+        INSTANTANE
+    }
+    class TransferStatus {
+        <<enumeration>>
+        PENDING
+        EXECUTED
+        REJECTED
+        CANCELED
+    }
+    Client "1" --> "0..*" BeneficiaryView : possède
+    Client "1" --> "0..*" TransferView : possède
+    TransferView "*" --> "1" BeneficiaryView : référence par identifiant
+    BeneficiaryAggregate ..> BeneficiaryView : événements et projection
+    TransferAggregate ..> TransferView : événements et projection
+    BeneficiaryView --> PersonType
+    TransferView --> TransferType
+    TransferView --> TransferStatus

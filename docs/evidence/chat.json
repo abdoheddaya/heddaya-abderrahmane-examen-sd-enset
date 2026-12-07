@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-07T10:00:33.423031+00:00",
+  "endpoint": "http://localhost:8888/api/chat",
+  "model": "qwen2.5:1.5b",
+  "question": "Utilise obligatoirement list_transfers pour lire mes virements, puis donne leurs montants et états. Ne devine rien.",
+  "answer": "Voici les virements de votre compte :\n\n- Virement à l'identifiant dfc4be2c-c8a2-47bb-969c-1a7fd22b40c6 :\n  - Beneficiaire : 1cf40de9-cf71-4687-8288-17ad75bc9a03\n  - Source de la somme : 123456789012345678901234\n  - Montant : 250.00 DH\n  - Description : Test intégration\n  - Date : 2026-12-07T09:56:09.304674Z\n  - Type de virement : NORMAL\n  - État : EXECUTED",
+  "tools": "list_transfers",
+  "passed": true
+}

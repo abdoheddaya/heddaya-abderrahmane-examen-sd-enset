@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-07T09:57:20.365726+00:00",
+  "checks": [
+    {
+      "name": "Anonymous requests rejected",
+      "passed": true
+    },
+    {
+      "name": "Beneficiary command projected to H2",
+      "passed": true
+    },
+    {
+      "name": "Other owner cannot read beneficiary",
+      "passed": true
+    },
+    {
+      "name": "Invalid RIB rejected",
+      "passed": true
+    },
+    {
+      "name": "Amount equal to 100 DH rejected",
+      "passed": true
+    },
+    {
+      "name": "Insufficient simulated balance rejected",
+      "passed": true
+    },
+    {
+      "name": "Other owner's beneficiary rejected on transfer creation",
+      "passed": true
+    },
+    {
+      "name": "Transfer created as PENDING",
+      "passed": true
+    },
+    {
+      "name": "PENDING to EXECUTED projected",
+      "passed": true
+    },
+    {
+      "name": "Final-state transition rejected",
+      "passed": true
+    },
+    {
+      "name": "Two immutable events read from Axon Server",
+      "passed": true
+    },
+    {
+      "name": "Both MCP servers initialize, discover read tools and reject writes",
+      "passed": true
+    },
+    {
+      "name": "MCP scopes data to authenticated owner",
+      "passed": true
+    },
+    {
+      "name": "MCP reads real transfer projection",
+      "passed": true
+    }
+  ]
+}

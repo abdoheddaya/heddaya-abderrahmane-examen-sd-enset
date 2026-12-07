@@ -1,0 +1,11 @@
+{
+  "runner": "Playwright",
+  "command": "TEST_CHAT=1 npm run test:e2e",
+  "source": "Résultat de la dernière exécution CLI et captures produites par cette exécution",
+  "passed": 2,
+  "failed": 0,
+  "tests": [
+    "Capture des résultats Surefire réellement exécutés",
+    "Connexion, bénéficiaire, virement et historique Axon avec vérification du chatbot MCP"
+  ]
+}

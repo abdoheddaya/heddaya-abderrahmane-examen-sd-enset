@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-07T09:57:31.918452+00:00",
+  "results": [
+    {
+      "port": 8081,
+      "protocol": "2025-03-26",
+      "tools": [
+        "list_beneficiaries",
+        "get_beneficiary"
+      ],
+      "called": "list_beneficiaries",
+      "passed": true
+    },
+    {
+      "port": 8082,
+      "protocol": "2025-03-26",
+      "tools": [
+        "list_transfers",
+        "get_transfer"
+      ],
+      "called": "list_transfers",
+      "passed": true
+    }
+  ]
+}

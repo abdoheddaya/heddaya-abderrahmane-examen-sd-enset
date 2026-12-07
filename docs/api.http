@@ -1,0 +1,118 @@
+@gateway = http://localhost:8888
+@token = replace-with-a-local-access-token
+@beneficiaryId = replace-with-created-beneficiary-id
+@transferId = replace-with-created-transfer-id
+
+GET {{gateway}}/api/query/beneficiaries
+Authorization: Bearer {{token}}
+
+###
+
+POST {{gateway}}/api/commands/beneficiaries
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "lastName": "Bennani",
+  "firstName": "Salma",
+  "rib": "987654321098765432109876",
+  "type": "PHYSIQUE"
+}
+
+###
+
+POST {{gateway}}/api/commands/transfers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "beneficiaryId": "{{beneficiaryId}}",
+  "sourceRib": "123456789012345678901234",
+  "amount": 1500,
+  "description": "Démonstration",
+  "date": "2026-12-07T10:00:00Z",
+  "type": "NORMAL"
+}
+
+###
+
+PUT {{gateway}}/api/commands/transfers/{{transferId}}/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "EXECUTED"
+}
+
+###
+
+GET {{gateway}}/api/query/transfers/{{transferId}}/events
+Authorization: Bearer {{token}}
+
+###
+
+POST http://localhost:8081/mcp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2025-03-26",
+    "capabilities": {},
+    "clientInfo": {"name": "intellij", "version": "1.0"}
+  }
+}
+
+###
+
+POST http://localhost:8081/mcp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{
+  "jsonrpc": "2.0",
+  "method": "notifications/initialized"
+}
+
+###
+
+POST http://localhost:8081/mcp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list",
+  "params": {}
+}
+
+###
+
+POST http://localhost:8081/mcp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {"name": "list_beneficiaries", "arguments": {}}
+}
+
+###
+
+POST {{gateway}}/api/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "Liste mes virements avec leurs états."
+}
