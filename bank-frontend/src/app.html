@@ -1,0 +1,75 @@
+<div class="topbar">
+  <a class="brand" href="/">BankFlow</a>
+  <nav aria-label="Navigation principale">
+    <button [class.active]="tab === 'beneficiaries'" (click)="select('beneficiaries')">Bénéficiaires</button>
+    <button [class.active]="tab === 'transfers'" (click)="select('transfers')">Virements</button>
+    <button [class.active]="tab === 'chat'" (click)="select('chat')">Assistant IA</button>
+  </nav>
+  <div class="profile"><span>{{ user }}</span><button class="ghost" (click)="logout()">Déconnexion</button></div>
+</div>
+<main>
+  <header><h1>Espace bancaire</h1><p>Vos bénéficiaires et vos virements, simplement.</p></header>
+  <section class="stats">
+    <article><span>Bénéficiaires</span><strong>{{ beneficiaries.length }}</strong></article>
+    <article><span>En attente</span><strong>{{ pending }}</strong></article>
+    <article><span>Total exécuté</span><strong>{{ executedTotal | number:'1.2-2' }} <em>DH</em></strong></article>
+  </section>
+  @if (error) { <p class="alert error" role="alert">{{ error }}</p> }
+  @if (message) { <p class="alert success" role="status">{{ message }}</p> }
+  @if (tab !== 'chat') {
+    <section class="panel">
+      <div class="panel-heading"><h2>{{ tab === 'beneficiaries' ? 'Bénéficiaires' : 'Virements' }}</h2><div class="actions"><button class="ghost" (click)="refresh()">Actualiser</button><button class="primary" (click)="open()">+ {{ tab === 'beneficiaries' ? 'Ajouter un bénéficiaire' : 'Nouveau virement' }}</button></div></div>
+      @if (tab === 'beneficiaries') {
+        <div class="table-scroll"><table><thead><tr><th>Bénéficiaire</th><th>RIB</th><th>Type</th><th>Actions</th></tr></thead><tbody>
+        @for (item of beneficiaries; track item.id) {
+          <tr><td><b>{{ item.firstName }} {{ item.lastName }}</b><small>{{ item.id.slice(0, 8) }}</small></td><td class="mono">{{ item.rib }}</td><td><span class="badge">{{ item.type }}</span></td><td class="actions"><button class="link" (click)="open(item)">Modifier</button><button class="link" (click)="events('beneficiaries', item.id)">Événements</button><button class="link danger" (click)="deleteBeneficiary(item)" [disabled]="busy">Supprimer</button></td></tr>
+        } @empty { <tr><td colspan="4" class="empty">Aucun bénéficiaire. Ajoutez votre premier destinataire.</td></tr> }
+        </tbody></table></div>
+      } @else {
+        <div class="table-scroll"><table><thead><tr><th>Destinataire / description</th><th>Montant</th><th>Date / type</th><th>État</th><th>Actions</th></tr></thead><tbody>
+        @for (item of transfers; track item.id) {
+          <tr><td><b>{{ beneficiaryName(item.beneficiaryId) }}</b><small>{{ item.description }}</small></td><td><b>{{ item.amount | number:'1.2-2' }} DH</b></td><td>{{ item.date | date:'dd/MM/yyyy' }}<small>{{ item.type }}</small></td><td><span class="badge" [class]="item.status">{{ item.status }}</span></td><td><button class="link" (click)="events('transfers', item.id)">Événements</button>@if (item.status === 'PENDING') {<div class="actions"><button class="link" (click)="changeStatus(item, 'EXECUTED')" [disabled]="busy">Exécuter</button><button class="link danger" (click)="changeStatus(item, 'REJECTED')" [disabled]="busy">Rejeter</button><button class="link" (click)="changeStatus(item, 'CANCELED')" [disabled]="busy">Annuler</button></div>}</td></tr>
+        } @empty { <tr><td colspan="5" class="empty">Aucun virement pour le moment.</td></tr> }
+        </tbody></table></div>
+        <p class="notice">Simulation : montant &gt; 100 DH, solde source fixe de 10 000 DH par demande. Aucun débit bancaire réel.</p>
+      }
+    </section>
+  } @else {
+    <section class="panel chat">
+      <div class="panel-heading"><div><h2>Votre assistant bancaire</h2><p>Consultez vos bénéficiaires et vos virements.</p></div><span class="badge">Lecture seule</span></div>
+      <div class="conversation" aria-live="polite">
+        @if (!conversation.length) { <div class="chat-welcome"><h3>Comment puis-je vous aider ?</h3><p>« Liste mes virements en attente »</p><small>Chaque question est indépendante. Vérifiez les réponses du modèle.</small></div> }
+        @for (entry of conversation; track $index) { <article [class.user-message]="entry.role === 'Vous'"><b>{{ entry.role }}</b><p>{{ entry.text }}</p></article> }
+        @if (asking) { <p class="notice">L’assistant consulte les outils MCP… Le premier chargement du modèle peut prendre un moment.</p> }
+      </div>
+      <form class="chat-input" (ngSubmit)="ask()"><input name="question" aria-label="Votre question" placeholder="Votre question…" [(ngModel)]="question" maxlength="2000" required><button class="primary" [disabled]="asking || !question.trim()">Envoyer</button></form>
+    </section>
+  }
+  <footer>BankFlow · Démonstration bancaire</footer>
+</main>
+@if (showForm) {
+  <div class="overlay"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="form-title">
+    <div class="panel-heading"><h2 id="form-title">{{ tab === 'beneficiaries' ? (editing ? 'Modifier le bénéficiaire' : 'Nouveau bénéficiaire') : 'Nouveau virement' }}</h2><button class="ghost" (click)="showForm = false">Fermer</button></div>
+    @if (error) { <p class="alert error" role="alert">{{ error }}</p> }
+    @if (tab === 'beneficiaries') {
+      <form (ngSubmit)="saveBeneficiary()">
+        <label>Nom<input name="lastName" [(ngModel)]="beneficiary.lastName" maxlength="100" required></label>
+        <label>Prénom<input name="firstName" [(ngModel)]="beneficiary.firstName" maxlength="100" required></label>
+        <label>RIB<input name="rib" [(ngModel)]="beneficiary.rib" pattern="[0-9]{24}" minlength="24" maxlength="24" required placeholder="24 chiffres"></label>
+        <label>Type de personne<select name="personType" [(ngModel)]="beneficiary.type"><option value="PHYSIQUE">Physique</option><option value="MORALE">Morale</option></select></label>
+        <button class="primary wide" [disabled]="busy">Enregistrer</button>
+      </form>
+    } @else {
+      <form (ngSubmit)="saveTransfer()">
+        <label>Bénéficiaire<select name="beneficiaryId" [(ngModel)]="transfer.beneficiaryId" required><option value="" disabled>Sélectionner</option>@for (item of beneficiaries; track item.id) {<option [value]="item.id">{{ item.firstName }} {{ item.lastName }}</option>}</select></label>
+        <label>RIB débité<input name="sourceRib" [(ngModel)]="transfer.sourceRib" pattern="[0-9]{24}" maxlength="24" required placeholder="24 chiffres"></label>
+        <div class="form-row"><label>Montant (DH)<input type="number" name="amount" [(ngModel)]="transfer.amount" min="100.01" max="10000" step="0.01" required></label><label>Type<select name="transferType" [(ngModel)]="transfer.type"><option value="NORMAL">Normal</option><option value="INSTANTANE">Instantané</option></select></label></div>
+        <label>Description<input name="description" [(ngModel)]="transfer.description" maxlength="500" required></label>
+        <label>Date<input type="datetime-local" name="date" [(ngModel)]="transfer.date" required></label>
+        <p class="notice">Le virement sera créé à l’état PENDING.</p>
+        <button class="primary wide" [disabled]="busy">Créer le virement</button>
+      </form>
+    }
+  </section></div>
+}
+@if (history !== null) { <div class="overlay"><section class="modal history" role="dialog" aria-modal="true" aria-label="Historique des événements"><div class="panel-heading"><h2>Historique Axon</h2><button class="ghost" (click)="history = null">Fermer</button></div><pre>{{ history | json }}</pre></section></div> }

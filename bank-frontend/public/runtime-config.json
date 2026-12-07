@@ -1,0 +1,5 @@
+{
+  "keycloakUrl": "http://localhost:18080",
+  "realm": "bank-exam",
+  "clientId": "bank-frontend"
+}
