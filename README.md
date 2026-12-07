@@ -94,12 +94,16 @@ python scripts/report.py
 - Rapport Word modifiable : [docs/rapport.docx](docs/rapport.docx)
 - Version Markdown : [docs/rapport.md](docs/rapport.md)
 - Preuves : `docs/evidence`
+- Audit détaillé : `docs/evidence/audit` ; captures correspondantes : `docs/screenshots/audit`.
+- Diagrammes corrigés et vectoriels : `docs/figures/architecture_corrected.svg` et `docs/figures/classes_corrected.svg`.
 - Captures réelles : `docs/screenshots`
 - Pipeline : `.github/workflows/ci.yml`
 
 Validation effectuée : **63 tests backend**, **14 contrôles REST/Axon/MCP**, interopérabilité avec les **deux serveurs MCP via le SDK officiel**, et **deux tests navigateur**, dont le parcours complet avec Ollama et appel réel à `list_transfers`.
 
 Le dépôt reste privé jusqu'à ta vérification ; sa publication finale est laissée à ton initiative.
+
+Le PDF contient la révision détaillée conforme à l'énoncé. Le DOCX existant n'est pas modifié par cette révision afin de conserver tes retouches. Les pages de preuve API/Docker/GitHub Actions sont des restitutions de données réellement collectées, identifiées comme telles, et non des captures d'interfaces Postman, de terminal ou de GitHub Web.
 
 ## API et règles métier
 

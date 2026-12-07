@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-07T11:48:53.181151+00:00",
+  "plannedPages": [
+    {
+      "title": "",
+      "orientation": "portrait"
+    },
+    {
+      "title": "1. Préparation et couverture de l’énoncé",
+      "orientation": "portrait"
+    },
+    {
+      "title": "2. Architecture technique corrigée — question 2",
+      "orientation": "landscape"
+    },
+    {
+      "title": "2. Diagramme de classes corrigé — question 2",
+      "orientation": "landscape"
+    },
+    {
+      "title": "3. CQRS et Event Sourcing — question 3",
+      "orientation": "portrait"
+    },
+    {
+      "title": "4. Règles de virement et tableau des tests — question 4",
+      "orientation": "portrait"
+    },
+    {
+      "title": "5 à 7. MCP, services techniques et interface",
+      "orientation": "portrait"
+    },
+    {
+      "title": "8. DevOps : quatre étapes distinctes — question 8",
+      "orientation": "portrait"
+    },
+    {
+      "title": "9. Sécurité vérifiée et proposition de production",
+      "orientation": "portrait"
+    },
+    {
+      "title": "Annexe A — RIB valide et invalide",
+      "orientation": "portrait"
+    },
+    {
+      "title": "Annexe B — Seuil strictement supérieur à 100 DH",
+      "orientation": "portrait"
+    },
+    {
+      "title": "Annexe C — Solde et transition autorisée",
+      "orientation": "portrait"
+    },
+    {
+      "title": "Annexe D — Transition interdite et état conservé",
+      "orientation": "portrait"
+    },
+    {
+      "title": "Annexe E — Requête traversant la Gateway",
+      "orientation": "portrait"
+    },
+    {
+      "title": "Annexe F — Eureka et Config Server",
+      "orientation": "landscape"
+    },
+    {
+      "title": "Annexe G — Services Docker démarrés",
+      "orientation": "landscape"
+    },
+    {
+      "title": "Annexe H — Pipeline GitHub Actions",
+      "orientation": "landscape"
+    },
+    {
+      "title": "Annexe I — Appel d’un outil MCP par l’assistant",
+      "orientation": "portrait"
+    }
+  ]
+}

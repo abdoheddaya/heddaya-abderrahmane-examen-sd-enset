@@ -1,0 +1,190 @@
+{
+  "verifiedAt": "2026-12-07T11:48:56.449862+00:00",
+  "pdfSha256": "05fa7a87dea574e18679715599997acd337dd15333380b993aeb88e95e649717",
+  "pages": [
+    {
+      "page": 1,
+      "orientation": "portrait",
+      "words": 53,
+      "rasterImages": 0,
+      "minVectorFontPt": 9.3,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 2,
+      "orientation": "portrait",
+      "words": 327,
+      "rasterImages": 0,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 3,
+      "orientation": "landscape",
+      "words": 217,
+      "rasterImages": 0,
+      "minVectorFontPt": 7.92,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 4,
+      "orientation": "landscape",
+      "words": 187,
+      "rasterImages": 0,
+      "minVectorFontPt": 7.79,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 5,
+      "orientation": "portrait",
+      "words": 306,
+      "rasterImages": 0,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 6,
+      "orientation": "portrait",
+      "words": 363,
+      "rasterImages": 0,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 7,
+      "orientation": "portrait",
+      "words": 378,
+      "rasterImages": 0,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 8,
+      "orientation": "portrait",
+      "words": 256,
+      "rasterImages": 0,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 9,
+      "orientation": "portrait",
+      "words": 365,
+      "rasterImages": 0,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 10,
+      "orientation": "portrait",
+      "words": 35,
+      "rasterImages": 1,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 11,
+      "orientation": "portrait",
+      "words": 41,
+      "rasterImages": 1,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 12,
+      "orientation": "portrait",
+      "words": 34,
+      "rasterImages": 1,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 13,
+      "orientation": "portrait",
+      "words": 32,
+      "rasterImages": 1,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 14,
+      "orientation": "portrait",
+      "words": 50,
+      "rasterImages": 1,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 15,
+      "orientation": "landscape",
+      "words": 57,
+      "rasterImages": 2,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 16,
+      "orientation": "landscape",
+      "words": 45,
+      "rasterImages": 1,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 17,
+      "orientation": "landscape",
+      "words": 41,
+      "rasterImages": 1,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    },
+    {
+      "page": 18,
+      "orientation": "portrait",
+      "words": 52,
+      "rasterImages": 1,
+      "minVectorFontPt": 8.5,
+      "textOutsidePage": [],
+      "imagesOutsidePage": []
+    }
+  ],
+  "figures": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "checks": [
+    "18 pages non vides",
+    "12 figures présentes",
+    "7 cas métier présents",
+    "Aucun texte ni image hors page",
+    "Toutes les pages rendues pour inspection visuelle"
+  ],
+  "visualReview": "Les images rendues doivent être examinées séparément ; les contrôles géométriques ne prouvent pas seuls la lisibilité."
+}

@@ -8,14 +8,14 @@
   table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #aaa;text-align:left;padding:12px;vertical-align:top;overflow-wrap:anywhere;font-size:21px}
   th{background:#f4f4f4}.answer{font:22px/1.5 Arial,sans-serif}a{color:#151515}.muted{color:#555}
 </style>
-    <h1>Contrôles de sécurité réellement exécutés</h1><small>Preuve d'exécution — 2026-12-07T11:28:28.574634+00:00</small>
+    <h1>Contrôles de sécurité réellement exécutés</h1><small>Restitution générée le 2026-12-07T11:48:09.999Z</small>
     <p><small>Requêtes HTTP réellement exécutées. Détail intégral : docs/evidence/audit/execution.json. Aucun jeton n’est enregistré.</small></p><section class="card"><div class="line"><h2>anonymous</h2><span class="status">HTTP 401</span></div>
     <div class="url">GET http://localhost:8888/api/query/beneficiaries/5830ef41-89a8-40eb-8214-95bcdff76a6a</div>
-    <small>Sans authentification · 2083 ms</small>
+    <small>Sans authentification · 2083 ms · 2026-12-07T11:26:24.214918+00:00</small>
     <div class="grid"><div><p class="label">Corps de la requête</p><pre>Aucun corps (GET)</pre></div>
     <div><p class="label">Réponse effectivement reçue</p><pre>&quot;&quot;</pre></div></div></section><section class="card"><div class="line"><h2>foreign-owner</h2><span class="status">HTTP 404</span></div>
     <div class="url">GET http://localhost:8888/api/query/beneficiaries/5830ef41-89a8-40eb-8214-95bcdff76a6a</div>
-    <small>Authorization : Bearer [masqué] · 2145 ms</small>
+    <small>Authorization : Bearer [masqué] · 2145 ms · 2026-12-07T11:26:26.362509+00:00</small>
     <div class="grid"><div><p class="label">Corps de la requête</p><pre>Aucun corps (GET)</pre></div>
     <div><p class="label">Réponse effectivement reçue</p><pre>{
   &quot;type&quot;: &quot;about:blank&quot;,
@@ -25,6 +25,6 @@
   &quot;instance&quot;: &quot;/query/beneficiaries/5830ef41-89a8-40eb-8214-95bcdff76a6a&quot;
 }</pre></div></div></section><section class="card"><div class="line"><h2>invalid-signature</h2><span class="status">HTTP 401</span></div>
     <div class="url">GET http://localhost:8888/api/query/beneficiaries/5830ef41-89a8-40eb-8214-95bcdff76a6a</div>
-    <small>Authorization : Bearer [masqué] · 2092 ms</small>
+    <small>Authorization : Bearer [masqué] · 2092 ms · 2026-12-07T11:26:28.456563+00:00</small>
     <div class="grid"><div><p class="label">Corps de la requête</p><pre>Aucun corps (GET)</pre></div>
     <div><p class="label">Réponse effectivement reçue</p><pre>&quot;&quot;</pre></div></div></section></html>

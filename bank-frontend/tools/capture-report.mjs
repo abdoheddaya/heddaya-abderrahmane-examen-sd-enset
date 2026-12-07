@@ -24,7 +24,7 @@ const css = `
 `;
 function pageHtml(title, body, source) {
   return `<!doctype html><html lang="fr"><meta charset="utf-8"><title>${escape(title)}</title><style>${css}</style>
-    <h1>${escape(title)}</h1><small>Preuve d'exécution — ${escape(audit.completedAt ?? audit.startedAt)}</small>
+    <h1>${escape(title)}</h1><small>Restitution générée le ${escape(new Date().toISOString())}</small>
     <p><small>${escape(source)}</small></p>${body}</html>`;
 }
 function record(id) {
@@ -35,7 +35,7 @@ function record(id) {
 function card(item) {
   return `<section class="card"><div class="line"><h2>${escape(item.id)}</h2><span class="status">HTTP ${item.status}</span></div>
     <div class="url">${escape(item.method)} ${escape(item.url)}</div>
-    <small>${item.authenticated ? 'Authorization : Bearer [masqué]' : 'Sans authentification'} · ${item.elapsedMs} ms</small>
+    <small>${item.authenticated ? 'Authorization : Bearer [masqué]' : 'Sans authentification'} · ${item.elapsedMs} ms · ${escape(item.date)}</small>
     <div class="grid"><div><p class="label">Corps de la requête</p><pre>${item.request === null ? 'Aucun corps (GET)' : json(item.request)}</pre></div>
     <div><p class="label">Réponse effectivement reçue</p><pre>${json(item.response)}</pre></div></div></section>`;
 }
@@ -46,7 +46,11 @@ async function capture(name, title, body, source) {
   const html = resolve(evidence, name + '.html');
   writeFileSync(html, pageHtml(title, body, source));
   await page.goto(pathToFileURL(html).href);
-  await page.screenshot({ path: resolve(screenshots, name + '.png'), fullPage: true });
+  if (name === 'config-server') {
+    await page.locator('body').screenshot({ path: resolve(screenshots, name + '.png') });
+  } else {
+    await page.screenshot({ path: resolve(screenshots, name + '.png'), fullPage: true });
+  }
   manifest.push({ file: name + '.png', type: 'rendered-evidence', title, source, note: 'Capture d’une page de preuve générée à partir des résultats réellement collectés, pas du terminal ni de GitHub Web.' });
   console.log('CAPTURE', name);
 }

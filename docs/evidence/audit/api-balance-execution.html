@@ -8,10 +8,10 @@
   table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #aaa;text-align:left;padding:12px;vertical-align:top;overflow-wrap:anywhere;font-size:21px}
   th{background:#f4f4f4}.answer{font:22px/1.5 Arial,sans-serif}a{color:#151515}.muted{color:#555}
 </style>
-    <h1>Tests métier — solde et exécution</h1><small>Preuve d'exécution — 2026-12-07T11:28:28.574634+00:00</small>
+    <h1>Tests métier — solde et exécution</h1><small>Restitution générée le 2026-12-07T11:48:09.454Z</small>
     <p><small>Requêtes HTTP réellement exécutées. Détail intégral : docs/evidence/audit/execution.json. Aucun jeton n’est enregistré.</small></p><section class="card"><div class="line"><h2>balance-insufficient</h2><span class="status">HTTP 400</span></div>
     <div class="url">POST http://localhost:8888/api/commands/transfers</div>
-    <small>Authorization : Bearer [masqué] · 2342 ms</small>
+    <small>Authorization : Bearer [masqué] · 2342 ms · 2026-12-07T11:26:11.196795+00:00</small>
     <div class="grid"><div><p class="label">Corps de la requête</p><pre>{
   &quot;beneficiaryId&quot;: &quot;5830ef41-89a8-40eb-8214-95bcdff76a6a&quot;,
   &quot;sourceRib&quot;: &quot;123456789012345678901234&quot;,
@@ -28,7 +28,7 @@
   &quot;instance&quot;: &quot;/commands/transfers&quot;
 }</pre></div></div></section><section class="card"><div class="line"><h2>pending-executed</h2><span class="status">HTTP 200</span></div>
     <div class="url">PUT http://localhost:8888/api/commands/transfers/82941ca4-b433-44cb-8fb0-e477ce45e0c8/status</div>
-    <small>Authorization : Bearer [masqué] · 2350 ms</small>
+    <small>Authorization : Bearer [masqué] · 2350 ms · 2026-12-07T11:26:13.548599+00:00</small>
     <div class="grid"><div><p class="label">Corps de la requête</p><pre>{
   &quot;status&quot;: &quot;EXECUTED&quot;
 }</pre></div>
