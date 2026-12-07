@@ -1,0 +1,14 @@
+**/target/
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+.idea/
+.vscode/
+.env
+*.log
+data/
+test-results/
+playwright-report/
+__pycache__/
+.DS_Store
